@@ -29,7 +29,9 @@ constexpr uint8_t PIN_TOUCH_CS0 = 255; // optional, set this only if the touchsc
 //
 // The AU uses the following pins on the Br :
 //    • cs = A2->Teensy pin 0(CS1)(yellow)
-//    • sck = A5 → Teensy pin 27(SCK1)(orange)
+//    • sck = C45 → Teensy pin 27(SCK1)(orange)
+//      (A5 for the oversampling teensy_spi/verilog design; the SCK-clocked
+//      sck_sv and sck_verilog designs need the clock-capable C45)
 //    • miso = A9->Teensy pin 1(MISO1)(purple)
 //    • mosi = A6->Teensy pin 26(MOSI1)(brown)
 //    • data_rdy = A8->Teensy pin 5(IN2)(black)

@@ -118,6 +118,8 @@ void loop()
   digitalWrite(PIN_CS1, LOW);
   // when using SCK as a clock pin on the AU, 79 MHz is the theoretical and practical limit
   // 80 MHz fails consistently, 79 MHz never failed in my tests, so 75 MHz is 100 % safe
+  // *NOTE*: apparently the Teensy SPI library really uses 60 MHz between 60 and 79 MHz 
+  // because it uses a 240 MHz base clock with a divider to get the actual MHz. 
   SPI1.beginTransaction(SPISettings((int)75000000, MSBFIRST, (uint8_t)SPI_MODE1));
   auto st = micros();
   SPI1.transfer(txbuf, rxbuf, count);

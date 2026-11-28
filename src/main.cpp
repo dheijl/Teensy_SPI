@@ -116,7 +116,8 @@ void loop()
 #endif
   tft.println("Start SPI transfer");
   digitalWrite(PIN_CS1, LOW);
-  // when using SCK as a clock pin on the AU, 75 MHz is the theoretical and practical limit
+  // when using SCK as a clock pin on the AU, 79 MHz is the theoretical and practical limit
+  // 80 MHz fails consistently, 79 MHz never failed in my tests, so 75 MHz is 100 % safe
   SPI1.beginTransaction(SPISettings((int)75000000, MSBFIRST, (uint8_t)SPI_MODE1));
   auto st = micros();
   SPI1.transfer(txbuf, rxbuf, count);
